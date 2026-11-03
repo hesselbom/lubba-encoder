@@ -33,7 +33,8 @@ const layoutMap = {
   '2+2+2': 11,
   '1L+1': 12,
   '1L+2': 13,
-  '1L+3': 14
+  '1L+3': 14,
+  '1+1+2': 15
 }
 const valueGoalTypeMap = {
   duration: 1,

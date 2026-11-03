@@ -37,3 +37,10 @@ two row heights on Apple Watch and Wear OS. Any supported value, including
 JSON, YAML and share hashes preserve this layout in nested workout parts.
 Existing layout IDs and share encodings are unchanged. Update consumers to
 1.1.21 or newer before sharing it: older decoders do not recognize layout ID 14.
+
+## 1+1+2 grid
+
+Version 1.1.22 adds `1+1+2` (layout ID 15). Four `layoutValues` appear as one
+cell in the first row, one in the second, and two in the last row, with equal
+row heights on both Apple Watch and Wear OS. Existing IDs remain unchanged.
+Update consumers before sharing this ID; earlier decoders do not recognize it.
