@@ -34,7 +34,8 @@ const layoutMap = {
   '1L+1': 12,
   '1L+2': 13,
   '1L+3': 14,
-  '1+1+2': 15
+  '1+1+2': 15,
+  '2+2+1': 16
 }
 const valueGoalTypeMap = {
   duration: 1,
@@ -110,7 +111,8 @@ const valueGoalTypeMap = {
   inhaleExhaleRatio: 71,
   workoutNotes: 72,
   ve: 73, // used for target type
-  map: 74
+  map: 74,
+  minuteVentilationAverage5s: 75
 }
 
 const partTitleMapReverse = reverseObject(partTitleMap)

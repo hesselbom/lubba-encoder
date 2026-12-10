@@ -655,3 +655,43 @@ test.each([
   const encoded = encodeJsonObjectToLubbaData({ ...workout, parts: [{ layout }] }, 1)
   expect(encoded[encoded.length - 1]).toBe(id)
 })
+
+test('preserves five-second VE alongside existing fields in nested workout parts', () => {
+  const workout = {
+    isCustom: true,
+    isMetric: true,
+    title: 'VE rolling averages',
+    activityType: 37,
+    locationType: 1,
+    parts: [{
+      repeats: 3,
+      repeatParts: [{
+        title: 'Run',
+        targetType: 've',
+        targetMin: 40,
+        targetMax: 48,
+        layout: '2+3',
+        layoutValues: [
+          'minuteVentilation', 'minuteVentilationAverage5s',
+          'minuteVentilationAverage60s', 'inhaleExhaleRatio', 'map'
+        ]
+      }]
+    }]
+  }
+  expect(decodeLubbaData(encodeJsonObjectToLubbaData(workout, 1))).toEqual(workout)
+})
+
+test('preserves the reserved 2+2+1 layout used by installed Watchletic clients', () => {
+  const workout = {
+    isCustom: true,
+    isMetric: true,
+    title: 'Three row layout',
+    activityType: 37,
+    locationType: 1,
+    parts: [{
+      layout: '2+2+1',
+      layoutValues: ['duration', 'distance', 'paceCurrent', 'bpm', 'power']
+    }]
+  }
+  expect(decodeLubbaData(encodeJsonObjectToLubbaData(workout, 1))).toEqual(workout)
+})
